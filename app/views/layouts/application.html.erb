@@ -17,11 +17,27 @@
         </a>
         <% if user_signed_in? %>
           <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
-            <li class="nav-item me-3">
-              <%= button_to surveys_path, class: 'btn btn-sm btn-outline-primary' do %>
+            <%= form_with url: surveys_path, id: 'create-survey-form' do %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <%= icon 'fas', 'plus' %> Create
-              <% end %>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <div class="dropdown-item">
+                    <input type="radio" class="d-none" id="survey-type-survey" name="type" value="survey" onclick="document.getElementById('create-survey-form').submit()">
+                    <label for="survey-type-survey">Survey</label>
+                  </div>
+                </li>
+                <li>
+                  <div class="dropdown-item">
+                    <input type="radio" class="d-none" id="survey-type-form" name="type" value="form" onclick="document.getElementById('create-survey-form').submit()">
+                    <label for="survey-type-form">Form</label>
+                  </div>
+                </li>
+              </ul>
             </li>
+            <% end %>
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <% if current_user.valid_email? %>

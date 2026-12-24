@@ -18,7 +18,7 @@ class SurveysController < ApplicationController
   end
 
   def create
-    survey = Dragnet::Survey.create!(author: current_user)
+    survey = Dragnet::Survey.create!(author: current_user, type: survey_type)
 
     redirect_to edit_survey_path(survey)
   end
@@ -52,5 +52,12 @@ class SurveysController < ApplicationController
         raise 'id or survey_id are required'
       end
     end
+  end
+
+  def survey_type
+    type = params[:type]
+    return 'Dragnet::Form' if type == 'form'
+
+    'Dragnet::Survey'
   end
 end
