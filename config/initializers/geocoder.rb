@@ -1,9 +1,10 @@
 Geocoder.configure(
   # street address geocoding service (default :nominatim)
-  lookup: :google,
+  # lookup: :google,
+  lookup: :nominatim,
 
   # to use an API key:
-  api_key: Rails.application.credentials[:google_maps_api_key],
+  # api_key: Rails.application.credentials[:google_maps_api_key],
 
   # geocoding service request timeout, in seconds (default 3):
   timeout: 5,
