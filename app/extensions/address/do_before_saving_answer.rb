@@ -14,7 +14,7 @@ module Dragnet
             float_value: result.longitude
           )
         else
-          Rails.logger.info "No geocoding found for #{text}"
+          Rails.logger.warn "No geocoding found for #{text}"
         end
       end
     end
