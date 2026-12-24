@@ -8,6 +8,7 @@ gem 'rails', '~> 7.2.3.1'
 gem 'pg', '~> 1.1'
 gem 'pghero'
 gem 'pg_query', '>= 2'
+gem 'que'
 
 gem 'activerecord-like'
 gem 'activerecord-pull-alpha'
