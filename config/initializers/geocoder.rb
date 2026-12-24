@@ -2,6 +2,9 @@ Geocoder.configure(
   # street address geocoding service (default :nominatim)
   # lookup: :google,
   lookup: :nominatim,
+  http_headers: {
+    'User-Agent' => 'Dragnet v1.0'
+  },
 
   # to use an API key:
   # api_key: Rails.application.credentials[:google_maps_api_key],
