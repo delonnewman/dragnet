@@ -18,6 +18,7 @@ module Dragnet
     config.load_defaults 7.0
 
     config.time_zone = 'Mountain Time (US & Canada)'
+    config.active_record.schema_format = :sql
 
     # Don't generate system test files.
     config.generators.system_tests = nil
