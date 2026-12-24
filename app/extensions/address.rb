@@ -13,11 +13,12 @@ module Dragnet
         answers  = reply.answers_to(question)
         lat      = answers.find { it.short_text_value && it.float_value }
         long     = answers.find { !it.short_text_value && it.float_value }
-        position = Position.new(latitude: lat.float_value, longitude: long.float_value) if lat && long
+        return unless lat && long
 
+        position = Position.new(latitude: lat.float_value, longitude: long.float_value)
         text     = lat.long_text_value
         province = lat.short_text_value
-        country  = long&.short_text_value
+        country  = long.short_text_value
 
         Value.new(text:, position:, province:, country:)
       end

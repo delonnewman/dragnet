@@ -53,8 +53,8 @@ module Dragnet::Views::Surveys
     def locations
       question = address_question
 
-      @survey.replies.map do |reply|
-        reply.value(question).to_h
+      @survey.replies.filter_map do |reply|
+        reply.value(question)&.to_h
       end
     end
 
