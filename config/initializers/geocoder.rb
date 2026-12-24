@@ -6,6 +6,8 @@ Geocoder.configure(
     'User-Agent' => 'Dragnet v1.0'
   },
 
+  logger: Rails.logger,
+
   # to use an API key:
   # api_key: Rails.application.credentials[:google_maps_api_key],
 

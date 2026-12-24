@@ -4,9 +4,10 @@ module Dragnet
   class Answer < ApplicationRecord
     include Retractable
     include Typable
+    include SelfDescribable
 
-    belongs_to :survey,   class_name: 'Dragnet::Survey'
-    belongs_to :reply,    class_name: 'Dragnet::Reply'
+    belongs_to :survey, class_name: 'Dragnet::Survey'
+    belongs_to :reply,  class_name: 'Dragnet::Reply'
 
     belongs_to :question, class_name: 'Dragnet::Question'
     accepts_nested_attributes_for :question
@@ -20,6 +21,9 @@ module Dragnet
 
     before_save do
       self.type_class_name = question.type_class_name unless type_class_name
+    end
+
+    after_save do
       type.dispatch(:do_before_saving_answer, answer: self, question:)
     end
 

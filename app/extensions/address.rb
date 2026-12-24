@@ -11,8 +11,8 @@ module Dragnet
 
       def build_value_from_reply(reply)
         answers  = reply.answers_to(question)
-        lat      = answers.find { it.short_text_value && it.float_value }
-        long     = answers.find { !it.short_text_value && it.float_value }
+        lat      = answers.find { it.meta[:tag] == :lat }
+        long     = answers.find { it.meta[:tag] == :long }
         return unless lat && long
 
         position = Position.new(latitude: lat.float_value, longitude: long.float_value)
