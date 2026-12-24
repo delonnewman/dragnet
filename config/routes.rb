@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
   devise_for :users, class_name: 'Dragnet::User'
   authenticate :user, -> (user) { user.admin? } do
-    mount PgHero::Engine, at: 'pg'
+    mount PgHero::Engine => '/admin/pg/'
+    mount Que::View::Engine => '/admin/que/'
   end
   
   root 'workspace#index'

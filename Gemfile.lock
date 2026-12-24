@@ -338,6 +338,9 @@ GEM
     puma (8.0.2)
       nio4r (~> 2.0)
     que (2.4.1)
+    que-view (0.4.2)
+      que (> 2.0)
+      rails (> 6.0.0)
     racc (1.8.1)
     rack (3.2.6)
     rack-cors (2.0.2)
@@ -616,6 +619,7 @@ DEPENDENCIES
   pstore
   puma
   que
+  que-view
   rack-cors
   rack-mini-profiler
   rails (~> 7.2.3.1)

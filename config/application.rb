@@ -19,9 +19,10 @@ module Dragnet
 
     config.time_zone = 'Mountain Time (US & Canada)'
     config.active_record.schema_format = :sql
+    config.active_job.queue_adapter = :que
 
     # Don't generate system test files.
     config.generators.system_tests = nil
-    config.autoload_lib(ignore: %w[extensions])
+    config.autoload_lib(ignore: %w[extensions jobs])
   end
 end
