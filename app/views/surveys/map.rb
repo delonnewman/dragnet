@@ -29,7 +29,7 @@ module Dragnet::Views::Surveys
 
     CODE = <<~JAVASCRIPT
       (function () {
-        const createMap = () => { new Mapkick.Map(%s, %s, %s) };
+        const createMap = () => { new Mapkick.Map(%<id>s, %<locations>s, %<options>s) };
         if ('Mapkick' in window) {
           createMap();
         } else {
@@ -46,7 +46,7 @@ module Dragnet::Views::Surveys
       div(id:, style: 'height:800px')
       script do
         options = lib.fetch(:options)
-        raw safe(sprintf(CODE, id.to_json, locations.to_json, options.to_json))
+        raw safe(sprintf(CODE, id: id.to_json, locations: locations.to_json, options: options.to_json))
       end
     end
 
