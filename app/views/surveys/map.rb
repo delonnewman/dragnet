@@ -39,20 +39,30 @@ module Dragnet::Views::Surveys
     JAVASCRIPT
 
     def view_template
-      id  = dom_id(@survey, :map)
-      lib = render_library(:mapbox)
-      script(src: 'https://unpkg.com/mapkick@0.2.6/dist/mapkick.js')
+      id        = dom_id(@survey, :map)
+      lib       = render_library(:mapbox)
+      options   = lib.fetch(:options)
+      question  = address_question
+      locations = collect_locations(question)
 
       div(id:, style: 'height:800px')
+      div(class: 'text-end mt-2') do
+        small(class: 'text-muted') do
+          count = locations.empty? ? 'no' : locations.size
+          "This map shows '#{@survey.name}' records according to their geocoded" \
+          " #{question.text.downcase}. Currently there are #{count} geocoded addresses."
+        end
+      end
+
+      script(src: 'https://unpkg.com/mapkick@0.2.6/dist/mapkick.js')
       script do
-        options = lib.fetch(:options)
         raw safe(sprintf(CODE, id: id.to_json, locations: locations.to_json, options: options.to_json))
       end
     end
 
-    def locations
-      question = address_question
+    private
 
+    def collect_locations(question)
       @survey.replies.filter_map do |reply|
         reply.value(question)&.to_h
       end
@@ -69,8 +79,6 @@ module Dragnet::Views::Surveys
 
       question
     end
-
-    private
 
     def render_library(lib_name)
       lib = LIBRARIES.fetch(lib_name)
