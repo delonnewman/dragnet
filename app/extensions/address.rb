@@ -10,14 +10,10 @@ module Dragnet
       end
 
       def build_value_from_reply(reply)
-        answers = reply.answers_to(question)
-        lat     = answers.find { it.short_text_value && it.float_value }
-        long    = answers.find { !it.short_text_value && it.float_value }
-
-        position = (if lat && long
-                      Position.new(latitude: lat.float_value,
-                                   longitude: long.float_value)
-                    end)
+        answers  = reply.answers_to(question)
+        lat      = answers.find { it.short_text_value && it.float_value }
+        long     = answers.find { !it.short_text_value && it.float_value }
+        position = Position.new(latitude: lat.float_value, longitude: long.float_value) if lat && long
 
         text     = lat.long_text_value
         province = lat.short_text_value
